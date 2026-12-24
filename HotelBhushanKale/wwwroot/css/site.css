@@ -1,0 +1,132 @@
+:root {
+    --gold: #c9a24b;
+    --gold-dark: #a88332;
+    --charcoal: #141619;
+    --charcoal-light: #1e2126;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #212529;
+}
+
+h1, h2, h3, .brand-logo {
+    font-family: 'Playfair Display', serif;
+}
+
+.custom-navbar {
+    background: rgba(20, 22, 25, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+}
+
+.brand-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+
+    .brand-logo span {
+        color: var(--gold);
+    }
+
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.bg-gold {
+    background-color: var(--gold) !important;
+    color: #141619;
+}
+
+.btn-gold {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #141619;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+    .btn-gold:hover {
+        background-color: var(--gold-dark);
+        border-color: var(--gold-dark);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    background: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20,22,25,0.72) 0%, rgba(20,22,25,0.58) 100%);
+}
+
+.tracking-wide {
+    letter-spacing: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.section-title {
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+.room-card {
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .room-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.12) !important;
+    }
+
+.room-img {
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.room-card:hover .room-img {
+    transform: scale(1.06);
+}
+
+.amenity-box {
+    background: #fff;
+    border: 1px solid #f0ece2;
+    transition: transform 0.25s ease;
+}
+
+    .amenity-box:hover {
+        transform: translateY(-4px);
+    }
+
+.bg-dark-luxury {
+    background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+}
+
+.footer-section {
+    background-color: #0e1012;
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    line-height: 2;
+}
+
+    .footer-link:hover {
+        color: var(--gold);
+    }

@@ -1,0 +1,156 @@
+﻿@model List<HotelBhushanKale.Models.Room>
+@{
+    ViewData["Title"] = "Luxury Stay & Hospitality";
+}
+
+<!-- Hero Section -->
+<section id="home" class="hero-section d-flex align-items-center text-center text-white">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-1">
+        <p class="text-uppercase tracking-wide text-gold mb-2">Welcome To</p>
+        <h1 class="display-3 fw-bold mb-3">Hotel Bhushan Kale</h1>
+        <p class="lead mx-auto mb-4" style="max-width: 650px;">
+            Where timeless elegance meets modern comfort. Enjoy curated luxury rooms, fine dining, and heartfelt hospitality.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#booking" class="btn btn-gold btn-lg rounded-pill px-5">Reserve Your Stay</a>
+            <a href="#rooms" class="btn btn-outline-light btn-lg rounded-pill px-5">Explore Rooms</a>
+        </div>
+    </div>
+</section>
+
+<!-- Rooms Section -->
+<section id="rooms" class="py-5 bg-light">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <p class="text-uppercase text-gold fw-semibold mb-1">Accommodations</p>
+            <h2 class="section-title">Signature Rooms & Suites</h2>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var room in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card room-card h-100 border-0 shadow-sm">
+                        <div class="position-relative overflow-hidden">
+                            <img src="@room.ImageUrl" class="card-img-top room-img" alt="@room.Name" />
+                            <span class="badge bg-gold position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">
+                                @room.Badge
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title fw-bold mb-2">@room.Name</h5>
+                            <p class="card-text text-muted flex-grow-1">@room.Description</p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                <div>
+                                    <span class="fs-5 fw-bold text-dark">₹@room.PricePerNight.ToString("N0")</span>
+                                    <small class="text-muted">/ night</small>
+                                </div>
+                                <a href="#booking" class="btn btn-dark rounded-pill px-4 btn-sm">Book Room</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Amenities Section -->
+<section id="amenities" class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <p class="text-uppercase text-gold fw-semibold mb-1">Facilities</p>
+            <h2 class="section-title">Curated Amenities</h2>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <div class="amenity-box p-4 rounded-4 shadow-sm h-100">
+                    <i class="bi bi-wifi display-6 text-gold mb-3 d-block"></i>
+                    <h6 class="fw-bold">High-Speed Wi-Fi</h6>
+                    <p class="small text-muted mb-0">Complimentary fiber internet across the property.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="amenity-box p-4 rounded-4 shadow-sm h-100">
+                    <i class="bi bi-cup-hot display-6 text-gold mb-3 d-block"></i>
+                    <h6 class="fw-bold">Multi-Cuisine Dining</h6>
+                    <p class="small text-muted mb-0">Authentic local flavors and global gourmet dishes.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="amenity-box p-4 rounded-4 shadow-sm h-100">
+                    <i class="bi bi-car-front display-6 text-gold mb-3 d-block"></i>
+                    <h6 class="fw-bold">Valet Parking</h6>
+                    <p class="small text-muted mb-0">Secure on-site parking with 24/7 assistance.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="amenity-box p-4 rounded-4 shadow-sm h-100">
+                    <i class="bi bi-bell display-6 text-gold mb-3 d-block"></i>
+                    <h6 class="fw-bold">24/7 Room Service</h6>
+                    <p class="small text-muted mb-0">Dedicated concierge and in-room hospitality anytime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section id="booking" class="py-5 bg-dark-luxury text-white">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-4">
+                    <p class="text-uppercase text-gold fw-semibold mb-1">Reservation</p>
+                    <h2 class="section-title text-white">Book Your Stay</h2>
+                </div>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success rounded-3">@TempData["Success"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger rounded-3">@TempData["Error"]</div>
+                }
+
+                <form asp-controller="Home" asp-action="Book" method="post" class="card border-0 shadow-lg p-4 p-md-5 rounded-4 text-dark">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Full Name</label>
+                            <input type="text" name="GuestName" class="form-control form-control-lg" placeholder="Enter your name" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Phone Number</label>
+                            <input type="tel" name="Phone" class="form-control form-control-lg" placeholder="+91 XXXXX XXXXX" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-medium">Room Type</label>
+                            <select name="RoomType" class="form-select form-select-lg">
+                                @foreach (var room in Model)
+                                {
+                                    <option value="@room.Name">@room.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-medium">Check-In</label>
+                            <input type="date" name="CheckIn" class="form-control form-control-lg" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-medium">Check-Out</label>
+                            <input type="date" name="CheckOut" class="form-control form-control-lg" value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-gold btn-lg rounded-pill px-5">
+                                Confirm Booking Request
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
